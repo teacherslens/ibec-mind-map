@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The mangrove year: board deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0B1F17;overflow:hidden;font-family:Figtree,Arial,sans-serif}
+#wrap{position:absolute;inset:0 0 52px 0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#stage>section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}
+#stage aside{display:none}
+:root{--deep:#123A2A;--paper:#F7F4EA;--sand:#ECDFC3;--brack:#D9EBE3;--leaf:#1F5A3D;--water:#2F7D84;--flame:#C23F27;--ink:#14221E;--soft:#3E5149;--mint:#BCD6C8}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Figtree',Arial,sans-serif;font-size:28px;line-height:1.4}
+section.dark{background:var(--deep);color:#EEF5F0}
+section.sand{background:var(--sand)}
+section.brack{background:var(--brack)}
+h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:88px;line-height:1.05;margin:0}
+h2{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:60px;line-height:1.08;margin:0 0 36px}
+h3{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:0 0 14px}
+p{margin:0 0 18px}
+.dark h1,.dark h2,.dark h3{color:#FBFBF8}
+.eyebrow{font-size:26px;font-weight:600;color:var(--flame);margin:0 0 20px}
+.dark .eyebrow{color:#FF8F73}
+.lead{font-size:32px;color:var(--soft)}
+.dark .lead{color:var(--mint)}
+.small{font-size:24px;color:var(--soft)}
+.dark .small{color:var(--mint)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.card{background:#FBFBF8;border:2px solid #CFD9D2;border-radius:20px;padding:32px;box-sizing:border-box}
+.dark .card{background:#183F30;border-color:#2B5A47;color:#EEF5F0}
+.card p{font-size:26px;margin:0}
+.quote{font-family:'Young Serif',Georgia,serif;font-size:40px;line-height:1.3;border-left:6px solid var(--flame);padding-left:32px;margin:0 0 20px}
+.cite{font-size:24px;color:var(--soft);padding-left:38px}
+ul{margin:0;padding-left:36px}
+li{margin-bottom:12px}
+.rise{animation:rise .7s ease both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.stage{border-radius:16px;padding:22px;box-sizing:border-box;background:#FBFBF8;border:2px solid #CFD9D2}
+.stage p{font-size:24px;margin:0}
+.stage .n{font-family:'Young Serif',Georgia,serif;font-size:30px;margin-bottom:6px}
+.stage.now{border:5px solid var(--flame)}
+.stage.goal{border:5px dashed var(--leaf)}
+.tag{font-size:24px;font-weight:700;margin-top:10px}
+.stop{background:#FBFBF8;border-radius:16px;padding:20px;box-sizing:border-box;border:2px solid #CFD9D2}
+.stop .m{font-size:24px;font-weight:700;color:var(--water);margin:0}
+.stop .t{font-family:'Young Serif',Georgia,serif;font-size:27px;line-height:1.15;margin:4px 0 6px}
+.stop .g{font-size:24px;color:var(--soft);margin:0}
+.danger{color:var(--flame);font-weight:700;font-size:26px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:25px}
+th{text-align:left;color:var(--leaf);padding:12px 14px;border-bottom:3px solid var(--leaf)}
+td{padding:14px;border-bottom:1px solid #C9D3CC;vertical-align:top}
+.bar{height:22px;border-radius:11px;background:#CFD9D2;overflow:hidden}
+.bar div{height:22px;border-radius:11px;background:var(--leaf);transform-origin:left;animation:grow 1.4s ease both}
+.bar div.weak{background:var(--flame)}
+@keyframes grow{from{transform:scaleX(0)}}
+.floatp{animation:floatp 2.4s ease both}
+@keyframes floatp{from{transform:translate(-40px,-120px) rotate(-10deg);opacity:0}}
+.refs p{font-size:24px;margin:0 0 8px}
+section.big .card p,section.big p,section.big li{font-size:31px}
+section.big .card ul li{font-size:30px}
+section.big table{font-size:29px}
+section.big td{padding:18px 14px}
+section.big p.eyebrow{font-size:26px}
+section.big p.lead{font-size:34px}
+section.big .quote{font-size:72px}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:#FBFBF8;border:2px solid #CFD9D2;border-radius:18px;padding:22px 24px;box-sizing:border-box}
+.step .k{font-size:24px;font-weight:700;color:var(--flame);margin:0}
+.step .t{font-family:'Young Serif',Georgia,serif;font-size:30px;line-height:1.12;margin:4px 0 8px}
+.step .x{font-size:24px;color:var(--soft);margin:0}
+.obj{background:#FBFBF8;border:2px solid #CFD9D2;border-radius:20px;padding:28px;box-sizing:border-box}
+.obj h3{margin-bottom:12px}
+.obj .w{font-size:25px;margin:0 0 6px}
+.obj .q{font-size:25px;color:var(--flame);font-weight:600;margin:14px 0 0}
+.plz{position:absolute;margin:0;white-space:nowrap;font-size:26px;font-weight:600;text-align:center;width:300px}
+.mbar{position:absolute;width:70px;border-radius:10px 10px 0 0;background:var(--flame);transform-origin:bottom;animation:up 1s ease both}
+@keyframes up{from{transform:scaleY(0)}}
+.wq{display:grid;grid-template-columns:1fr 450px;gap:60px;align-items:start}
+.side{border-left:6px solid var(--water);padding:6px 0 6px 28px;margin-bottom:30px}
+.side p{font-family:'Young Serif',Georgia,serif;font-size:27px;line-height:1.3;margin:0 0 10px}
+.side .c{font-family:'Figtree',Arial,sans-serif;font-size:22px;line-height:1.3;color:var(--soft);margin:0}
+.dark .side{border-color:#7FC1C6}
+.dark .side .c{color:var(--mint)}
+.pill{display:inline-block;background:#FBFBF8;border:2px solid #CFD9D2;border-radius:40px;padding:10px 24px;font-size:24px;font-weight:600;margin:0 10px 12px 0}
+.dark .pill{background:#183F30;border-color:#2B5A47}
+.lt{display:inline-block;width:56px;height:56px;border-radius:50%;background:var(--flame);color:#fff;font-family:'Young Serif',Georgia,serif;font-size:32px;line-height:56px;text-align:center;margin-right:16px;vertical-align:middle}
+.spin{animation:spin 18s linear infinite;transform-origin:380px 380px}
+.spin2{animation:spin 12s linear infinite;transform-origin:330px 330px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mini{background:#FBFBF8;border:2px solid #CFD9D2;border-radius:16px;padding:16px 18px;box-sizing:border-box}
+.mini .t{font-family:'Young Serif',Georgia,serif;font-size:25px;line-height:1.12;margin:0 0 6px}
+.mini .q{font-size:22px;color:var(--soft);margin:0;line-height:1.3}
+.cell{border-radius:12px;padding:12px;font-size:22px;text-align:center;box-sizing:border-box;background:#FBFBF8;border:2px solid #CFD9D2}
+.cell.on{background:var(--leaf);color:#fff;border-color:var(--leaf);font-weight:700;animation:rise .7s ease both}
+section.big table.tight td{padding:11px 14px}
+
+#bar{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;color:#CFE3D8;font-size:14px}
+#bar button{background:#183F30;color:#EEF5F0;border:1px solid #2B5A47;border-radius:8px;padding:7px 14px;font:600 14px Figtree,Arial;cursor:pointer}
+#bar button:hover{background:#21513E}
+#count{min-width:70px;text-align:center}
+#title{flex:1;opacity:.75}
+#notes{position:absolute;left:0;right:0;bottom:52px;max-height:38%;overflow:auto;background:#F7F4EA;color:#14221E;padding:16px 24px;font-size:16px;line-height:1.5;display:none;border-top:3px solid #C23F27}
+#notes.on{display:block}
+</style></head><body>
+<div id="wrap"><div id="stage"></div></div>
+<div id="notes"></div>
+<div id="bar"><span id="title">The mangrove year · Board deck</span><button id="prev" aria-label="Previous slide">&#8592;</button><span id="count"></span><button id="next" aria-label="Next slide">&#8594;</button><button id="nt">Notes (N)</button><button id="fs">Full screen (F)</button><a href="../dashboard/" style="color:#BCD6C8;margin-left:6px">Dashboard</a></div>
+<template data-id="cover"><section id="cover" class="dark" data-transition="fade">
+<svg data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0">
+<defs><linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F7D84"/><stop offset="1" stop-color="#0E2E25"/></linearGradient></defs>
+<rect x="1160" y="0" width="760" height="1080" fill="#F2B56C"/>
+<circle cx="1700" cy="230" r="80" fill="#FBE7B8"/>
+<path d="M1160 560 C1360 520 1560 560 1920 530 V640 H1160Z" fill="#4F7D66"/>
+<rect x="1160" y="620" width="760" height="460" fill="url(#cw)"/>
+<g stroke="#3B2A1C" stroke-width="12" fill="none" stroke-linecap="round">
+<path d="M1400 640 C1390 560 1400 480 1420 420"/><path d="M1400 640 C1350 640 1320 680 1300 760"/><path d="M1404 636 C1370 660 1362 710 1356 780"/><path d="M1410 634 C1445 660 1455 710 1465 780"/><path d="M1414 630 C1480 640 1510 690 1528 760"/>
+</g>
+<ellipse cx="1420" cy="380" rx="230" ry="140" fill="#1F5A3D"/><ellipse cx="1320" cy="340" rx="130" ry="90" fill="#2C7350"/><ellipse cx="1520" cy="320" rx="140" ry="95" fill="#2C7350"/><ellipse cx="1440" cy="280" rx="100" ry="66" fill="#3D8C62"/>
+<g class="floatp"><path d="M1720 680 q10 50 0 90" stroke="#5A7D2E" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="1720" cy="676" r="11" fill="#8A5A2B"/></g>
+<ellipse cx="1726" cy="772" rx="60" ry="12" fill="none" stroke="#DFF3EE" stroke-width="4" opacity=".7"/>
+</svg>
+<div style="position:absolute;left:128px;top:128px;width:940px">
+<p class="eyebrow rise">Board meeting · Head of School</p>
+<h1 class="rise d1" style="font-size:80px">How does language thread our learning community?</h1>
+<div class="rise d2" style="margin-top:48px">
+<p style="font-size:30px;margin-bottom:14px"><span class="lt">1</span>Response to parent letters asking for more representation of language on campus</p>
+<p style="font-size:30px;margin-bottom:14px"><span class="lt">2</span>Review of our language policy</p>
+<p style="font-size:30px;margin-bottom:14px"><span class="lt">3</span>Looking back and looking forward</p>
+</div>
+<p class="small rise d3" style="margin-top:36px">Final case study · IBEC Module 2: Instructional Leadership</p>
+</div>
+<aside>Three agenda items. The answer to the letters is not a statement; it is a policy change and a way of planning curriculum. The propagule on the right is the first boundary object we will use with teachers: it drops from the parent tree, floats in brackish water, and roots somewhere new.</aside>
+</section>
+</template>
+<template data-id="why"><section id="why">
+<p class="eyebrow">1 · Why this is on the agenda</p>
+<h2>Families asked to see their languages on campus</h2>
+<div class="wq">
+<div>
+<div class="card rise d1" style="margin-bottom:28px"><h3>What the letters ask for</h3><p>More representation of the languages our families speak: in classrooms, on walls, at assemblies, and in how the school talks about itself. Rachel Engel’s open letter names the cost of not doing it: schools that end up “privileging their cultures, languages, and educational systems before our own.”</p></div>
+<div class="card rise d2"><h3>Why it matters now</h3><p>A new school has opened closer to the beach and is recruiting our families. It has no clearly defined international mission. A school where every child’s language is recognised and used for learning is a difference families can see, and it is the honest version of what our mission already claims.</p></div>
+</div>
+<div class="rise d3">
+<div class="side"><p>“Due recognition is not just a courtesy we owe people. It is a vital human need.”</p><p class="c">Taylor (1994), p. 26</p></div>
+<div class="side"><p>Misrecognition “can inflict harm… real damage, real distortion.”</p><p class="c">Taylor (1994), p. 25</p></div>
+<div class="side"><p>“How am I complicit? How can I do better?”</p><p class="c">Engel (2020), open letter</p></div>
+</div>
+</div>
+<aside>Keep the competition point brief and honest: we are not answering the letters to win families back, but the response does sharpen what makes us different. Recognition (Taylor) is the thread for the whole presentation.</aside>
+</section>
+</template>
+<template data-id="back"><section id="back" class="sand">
+<p class="eyebrow">3 · Looking back</p>
+<h2>Middle school is already doing some of this work</h2>
+<div class="wq">
+<div class="cols3" style="gap:24px">
+<div class="obj rise d1"><h3>The Rufina Alfaro project</h3><p class="w">Plaza interviews in Spanish on the road to La Villa de Los Santos. Students tested a local myth with the people who carry it.</p><p class="q">Spanish was the research language.</p></div>
+<div class="obj rise d2"><h3>The Hobbit, Swedish and the Poetic Edda</h3><p class="w">Reading Tolkien’s fantasy alongside the Norse sources he drew on, with Swedish in the room.</p><p class="q">A source language opened the text.</p></div>
+<div class="obj rise d3"><h3>Translanguaging narratives</h3><p class="w">Personal narratives written first in the home language. A Hebrew-speaking student made the class aware of Hebrew and English side by side.</p><p class="q">Every reader learned something.</p></div>
+</div>
+<div class="rise d4">
+<div class="side"><p>“Learning communities can often be multilingual without this being acknowledged, encouraged or utilized.”</p><p class="c">IB language policy self-audit, p. 1</p></div>
+<div class="side"><p>Valuing the first language “reduces their ambivalence towards the majority language and culture.”</p><p class="c">Cummins (1981), p. 35</p></div>
+</div>
+</div>
+<p class="lead rise d5" style="margin-top:28px">These happened by goodwill, in one division. The proposal makes them deliberate and school-wide.</p>
+<aside>Name the teachers who led these units if they are in the room. The point is that the expertise is already ours; what is missing is policy and structure. The Rufina project also shows we can investigate a myth respectfully.</aside>
+</section>
+</template>
+<template data-id="propose"><section id="propose">
+<p class="eyebrow">The proposal at a glance</p>
+<h2>Three steps from what we have, two steps forward</h2>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:20px">
+<div class="step rise d1"><p class="k">Looking back · a</p><p class="t">Revise the language policy at the top</p><p class="x">Mission, philosophy, branding and WASC accreditation</p></div>
+<div class="step rise d2"><p class="k">Looking back · b</p><p class="t">Two-part teacher onboarding</p><p class="x">Our own narratives, then a curriculum inventory</p></div>
+<div class="step rise d3"><p class="k">Looking back · c</p><p class="t">A language profile for every student</p><p class="x">Not only students receiving interventions</p></div>
+<div class="step rise d4" style="border-color:#1F5A3D;border-width:4px"><p class="k" style="color:#1F5A3D">Looking forward · d</p><p class="t">Bake languages into units of inquiry</p><p class="x">Every grade, once a year, at the core</p></div>
+<div class="step rise d5" style="border-color:#1F5A3D;border-width:4px"><p class="k" style="color:#1F5A3D">Looking forward · e</p><p class="t">Boundary objects as provocations</p><p class="x">Public, travelling, discussed at home</p></div>
+</div>
+<svg data-alt="decorative" width="1664" height="120" viewBox="0 0 1664 120" style="display:block;margin-top:30px">
+<path d="M0 60 C200 10 400 110 600 60 S1000 10 1200 60 S1500 110 1664 60" stroke="#2F7D84" stroke-width="6" fill="none" stroke-dasharray="14 12"/>
+<g class="floatp"><path d="M1560 30 q8 34 0 62" stroke="#5A7D2E" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="1560" cy="28" r="9" fill="#8A5A2B"/></g>
+</svg>
+<div class="side rise d5" style="max-width:1400px;margin-top:10px"><p>International-mindedness should be “specifically advanced and monitored,” not “absorbed by osmosis.”</p><p class="c">Barratt Hacking, Bullock and Martin (2018)</p></div>
+<aside>The CCL REAL guide warns to “select 2-3 strategic actions.” a, b and c build on what we already have and cost little; d and e are the new commitments the board is asked to back.</aside>
+</section>
+</template>
+<template data-id="a-policy"><section id="a-policy">
+<p class="eyebrow">2 · Review of our language policy · proposal a</p>
+<h2>Revise the language policy at the top</h2>
+<div class="wq">
+<div>
+<p class="lead rise d1" style="margin-bottom:22px">One revision serves mission, philosophy, branding and, most important, accreditation.</p>
+<table class="rise d2">
+<tr><th style="width:120px">WASC</th><th>What the standard expects</th><th style="width:380px">What the revision gives it</th></tr>
+<tr><td>A1</td><td>“A clear mission and vision centered on student learning, success, and well-being”</td><td>Languages named in the mission</td></tr>
+<tr><td>A3</td><td>Staff “engage in ongoing, collaborative, differentiated, professional learning”</td><td>Onboarding workshops (b)</td></tr>
+<tr><td>B1</td><td>A “rigorous, relevant, and research-based curriculum”</td><td>Languages in units of inquiry (d)</td></tr>
+<tr><td>C1</td><td>A culture “based on trust, respect, and shared responsibility”</td><td>Public boundary objects (e)</td></tr>
+<tr><td>C2</td><td>Support for “students’ academic and social-emotional needs”</td><td>Language profiles (c)</td></tr>
+</table>
+</div>
+<div class="rise d3">
+<div class="side"><p>“Are mother tongues and other languages in the community identified and promoted?”</p><p class="c">IBO (2012), language policy guidelines, p. 4</p></div>
+<div class="side"><p>A language is “determined by the people who learn it, use it, and transmit to others.”</p><p class="c">García (2015), via Week 5 Lessons</p></div>
+</div>
+</div>
+<aside>WASC quotes are the opening lines of the current ACS WASC standards (acswasc.org). The IB requires a language policy for authorization, so this one revision also answers an authorization requirement. Revise it with the board, families, teachers and staff, and students, not for them: co-defining matters “more important than the final definition” (Barratt Hacking et al., 2018).</aside>
+</section>
+</template>
+<template data-id="b-onboard"><section id="b-onboard" class="brack">
+<p class="eyebrow">Proposal b</p>
+<h2>Two-part teacher onboarding</h2>
+<div class="wq">
+<div class="cols" style="gap:28px">
+<div class="card rise d1"><p class="k" style="font-size:24px;font-weight:700;color:#C23F27;margin:0 0 8px">Workshop 1</p><h3>Unlock our own narratives</h3><p>Every teacher, admin and worker tells a language story in their first home language. We map a language inventory of our staff: what we speak, read, grew up with or lost.</p></div>
+<div class="card rise d2"><p class="k" style="font-size:24px;font-weight:700;color:#C23F27;margin:0 0 8px">Workshop 2</p><h3>Inventory our curriculum</h3><p>Find units where another language was essential to the learning: the Rufina Alfaro plaza project, Swedish and the Poetic Edda with The Hobbit, Hebrew and English in translanguaged narratives.</p></div>
+<div class="rise d3" style="grid-column:1/3"><p class="lead" style="margin:0">Teachers who have told their own story in their own language understand what we ask of students. This is where empathy becomes action.</p></div>
+</div>
+<div class="rise d4">
+<div class="side"><p>“Where am I now? Where do I want to go? What are my next steps?”</p><p class="c">ISADTF (2024), humanising pedagogy guidance</p></div>
+<div class="side"><p>Reflexive practice starts with “recognising one’s institutional origins.”</p><p class="c">ISADTF (2024), institution commitments</p></div>
+</div>
+</div>
+<aside>New teachers join this every August; current staff do it once. It is low cost: two afternoons. Expect some resistance; telling a story in a first language is vulnerable, so the Head and leadership go first. Batson’s empathy research behind “agentic empathy”: feeling with someone is the start, acting on it is the goal.</aside>
+</section>
+</template>
+<template data-id="c-profiles"><section id="c-profiles">
+<p class="eyebrow">Proposal c</p>
+<h2>A language profile for every student, not only some</h2>
+<div class="wq">
+<div>
+<svg role="img" aria-label="Staff language profiles lead to a staff language inventory, then to a language profile for every student" width="1150" height="300" viewBox="0 0 1150 300" class="rise d1">
+<g font-family="Figtree,Arial" font-size="26" font-weight="600" text-anchor="middle">
+<rect x="0" y="80" width="320" height="140" rx="20" fill="#FBFBF8" stroke="#CFD9D2" stroke-width="3"/><text x="160" y="140" fill="#14221E">Teacher language</text><text x="160" y="174" fill="#14221E">profiles</text>
+<rect x="415" y="80" width="320" height="140" rx="20" fill="#FBFBF8" stroke="#CFD9D2" stroke-width="3"/><text x="575" y="140" fill="#14221E">Staff language</text><text x="575" y="174" fill="#14221E">inventory</text>
+<rect x="830" y="80" width="320" height="140" rx="20" fill="#1F5A3D"/><text x="990" y="140" fill="#fff">Every student’s</text><text x="990" y="174" fill="#fff">learning profile</text>
+<path d="M330 150 H400 M745 150 H815" stroke="#2F7D84" stroke-width="6"/><path d="M390 136 L408 150 L390 164Z M805 136 L823 150 L805 164Z" fill="#2F7D84"/>
+</g></svg>
+<p class="rise d2" style="margin-top:10px">We already keep detailed profiles for students who receive interventions. A language profile records home languages, who speaks what with whom, literacy in each, and the languages a child is curious about.</p>
+<p class="rise d3">Every teacher can then see the languages in the room before planning a unit, not after.</p>
+</div>
+<div class="rise d4">
+<div class="side"><p>“Is the role of student language profiles considered in admissions?”</p><p class="c">IBO (2012), language policy guidelines, p. 10</p></div>
+<div class="side"><p>Children’s first language is not a problem to fix but a resource: skills transfer across languages.</p><p class="c">Cummins (1979), linguistic interdependence</p></div>
+</div>
+</div>
+<aside>Admissions collects the first profile; families update it each year at the start-of-year conference. This answers WASC C2, systems of support, and gives the board data to report back on.</aside>
+</section>
+</template>
+<template data-id="d-core"><section id="d-core" class="sand">
+<p class="eyebrow">Looking forward · proposal d</p>
+<h2>From the surface to the core of our units of inquiry</h2>
+<div class="wq">
+<div>
+<div class="cols rise d1" style="gap:24px;margin-bottom:26px">
+<div class="card"><h3>Where language lives now</h3><p>International Day. The global education segment at weekly assembly. Good moments, but they sit beside the learning.</p></div>
+<div class="card" style="border:4px solid #1F5A3D"><h3>Where it will live</h3><p>Inside one unit of inquiry per grade, per year, where another language is essential to the inquiry.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:10px">
+<div class="cell on d1">Pre-K</div><div class="cell on d2">K</div><div class="cell on d3">G1</div><div class="cell on d4">G2</div><div class="cell on d5">G3</div><div class="cell on d1">G4</div><div class="cell on d2">G5</div><div class="cell on d3">G6</div><div class="cell on d4">G7</div>
+</div>
+<p class="small" style="margin-top:12px">One language-rich unit per grade each year, spread across the year so there is always one running.</p>
+</div>
+<div class="rise d4">
+<div class="side"><p>A “schizophrenic curriculum programme with some learning activities that ‘count’.”</p><p class="c">Week 4 Lessons, on add-on global learning</p></div>
+<div class="side"><p>“Global integration with local relevance.”</p><p class="c">Judge (1991)</p></div>
+</div>
+</div>
+<aside>We keep International Day and the assembly segment; they become the public face of the units, not the whole of the work. Spreading the units across the year means the school always has one language-rich inquiry under way, which is the rolling-year idea from the first prototype.</aside>
+</section>
+</template>
+<template data-id="e-objects"><section id="e-objects">
+<p class="eyebrow">Proposal e</p>
+<h2>Boundary objects: provocations that hang in public</h2>
+<div class="wq">
+<div>
+<p class="lead rise d1">Each unit of inquiry opens with one or more boundary objects. They are made public and they travel.</p>
+<div class="cols rise d2" style="gap:22px;margin-top:10px">
+<div class="mini"><p class="t">Between subjects</p><p class="q">They live in the scholarly ecotones, where science, history, language and art meet, like a mangrove between land and sea.</p></div>
+<div class="mini"><p class="t">Into homes</p><p class="q">Students bring them home and discuss them in the home language.</p></div>
+<div class="mini"><p class="t">On public walls</p><p class="q">Posted at school for community comment: parents, staff and visitors add notes.</p></div>
+<div class="mini"><p class="t">Hanging inquiry</p><p class="q">They stay unresolved on purpose. The question keeps working while the unit runs.</p></div>
+</div>
+</div>
+<div class="rise d3">
+<div class="side"><p>Boundary objects “serve as bridges between intersecting social and cultural worlds,” through “interpretive flexibility, not requiring ‘deep sharing’.”</p><p class="c">Nicolini, Mengis and Swan (2012)</p></div>
+<div class="side"><p>Objects “remain effectively closed if only a subset of collaborating actors can understand the language it is presented in.”</p><p class="c">Dziomba (2026), p. 8</p></div>
+</div>
+</div>
+<aside>Dziomba is why the home-language discussion is not decoration: an object presented only in English stays closed to part of the community. The ISADTF educator commitment to non-closure fits the hanging inquiry.</aside>
+</section>
+</template>
+<template data-id="mangrove360"><section id="mangrove360" class="dark">
+<p class="eyebrow">Our first sample</p>
+<h2>The mangrove, seen from every side</h2>
+<div style="display:grid;grid-template-columns:760px 1fr;gap:60px;align-items:center">
+<svg role="img" aria-label="A mangrove at the centre of a ring of six viewpoints: science, Spanish and home languages, history, mathematics, art and community. A highlight circles the ring." width="760" height="700" viewBox="0 30 760 700">
+<circle cx="380" cy="380" r="300" fill="none" stroke="#2B5A47" stroke-width="3" stroke-dasharray="8 10"/>
+<g class="spin"><path d="M380 380 L380 60 A320 320 0 0 1 657 220 Z" fill="#7FC1C6" opacity=".22"/></g>
+<rect x="250" y="420" width="260" height="90" fill="#2F7D84" opacity=".55" rx="10"/>
+<g stroke="#C9A27A" stroke-width="9" fill="none" stroke-linecap="round"><path d="M380 430 C375 380 380 330 392 300"/><path d="M380 430 C350 432 330 460 318 500"/><path d="M384 428 C362 445 356 475 352 505"/><path d="M388 426 C412 445 420 475 426 505"/><path d="M392 424 C430 432 450 465 460 500"/></g>
+<ellipse cx="390" cy="280" rx="130" ry="80" fill="#2C7350"/><ellipse cx="340" cy="255" rx="70" ry="50" fill="#3D8C62"/><ellipse cx="440" cy="250" rx="70" ry="50" fill="#3D8C62"/>
+<g class="floatp"><path d="M470 330 q6 30 0 56" stroke="#9BC36B" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="470" cy="328" r="7" fill="#C9A27A"/></g>
+<g font-family="Figtree,Arial" font-size="25" font-weight="700" fill="#FBFBF8" text-anchor="middle">
+<text x="380" y="62">Science</text><text x="650" y="215">Home languages</text><text x="650" y="565">History</text><text x="380" y="715">Mathematics</text><text x="110" y="565">Art</text><text x="110" y="215">Community</text>
+</g>
+</svg>
+<div>
+<p class="lead rise d1">On the dashboard, viewers rotate the mangrove 360° and each turn unlocks one discipline’s question.</p>
+<ul class="rise d2" style="font-size:27px">
+<li>Science: how can a tree create its own landform? Its own ecosystem?</li>
+<li>Home languages: what is a mangrove called in your family’s language?</li>
+<li>History: who has fished and built in these mangroves?</li>
+<li>Mathematics: how far can a propagule float?</li>
+<li>Art and community: who protects them, and who decides?</li>
+</ul>
+<div class="side rise d3" style="margin-top:26px"><p>Teachers “stand at their wall and tell the story of learning.”</p><p class="c">Murdoch (2023)</p></div>
+</div>
+</div>
+<aside>The mangrove is our own metaphor for the student who has roots in two places: in brackish water, neither fully land nor sea. The rotating simulation will be built in the dashboard next; this slide previews it. The highlight circling the ring stands for the viewer turning the object. Science follow-up: mangrove roots trap sediment and build new land, and the roots become nurseries for fish, crabs and birds; another question is how the tree drinks salt water.</aside>
+</section>
+</template>
+<template data-id="gallery"><section id="gallery" class="brack">
+<p class="eyebrow">Possible boundary objects to simulate</p>
+<h2>Eleven objects, each a door into an inquiry</h2>
+<div class="g4">
+<div class="mini rise d1"><p class="t">A mangrove propagule</p><p class="q">Where will it root, and what will it carry?</p></div>
+<div class="mini rise d1"><p class="t">A mangrove with roots in two places</p><p class="q">Can you belong to two homes at once?</p></div>
+<div class="mini rise d2"><p class="t">The sancocho pot</p><p class="q">Whose land and labour are in this pot?</p></div>
+<div class="mini rise d2"><p class="t">The Rufina Alfaro statue</p><p class="q">How do myths travel and change over time and space?</p></div>
+<div class="mini rise d3"><p class="t">The Bumblebee Transformer statue</p><p class="q">Why does this Transformer have no voice of its own, and speak only through other media?</p></div>
+<div class="mini rise d3"><p class="t">The Statue of Liberty</p><p class="q">What symbols and language are attached to her, and how has their meaning changed over time?</p></div>
+<div class="mini rise d4"><p class="t">MLK’s Birmingham jail cell</p><p class="q">If you can jail a man, can you jail his ideas?</p></div>
+<div class="mini rise d4"><p class="t">The Poetic Edda</p><p class="q">What did Tolkien take, and from whose language?</p></div>
+<div class="mini rise d5"><p class="t">Animal Farm</p><p class="q">How do words change power structures on the farm?</p></div>
+<div class="mini rise d5"><p class="t">The local basketball court</p><p class="q">How many languages meet on this court? For what purposes?</p></div>
+<div class="mini rise d5" style="grid-column:span 2"><p class="t">The middle-school animal murals</p><p class="q">These animals are proof of the natural world around us. Why is this diversity so important? What could it teach us about our own diversity of languages?</p></div>
+</div>
+<p class="small" style="margin-top:20px">Questions are starting drafts for the planning workshops. Teachers choose and rewrite them for each unit.</p>
+<aside>Each object can carry more than one subject. Animal Farm holds many boundary objects inside it, but the book itself is the one we use. The Statue of Liberty connects to the 14th Amendment and birthright citizenship. The murals already exist and came from scaled-model performance tasks on local wildlife; we would turn them into a provocation rather than paint new ones.</aside>
+</section>
+</template>
+<template data-id="cycle"><section id="cycle">
+<p class="eyebrow">How each unit runs</p>
+<h2>From planning table to learning event and back</h2>
+<div style="display:grid;grid-template-columns:660px 1fr;gap:60px;align-items:center">
+<svg role="img" aria-label="A five-step cycle: plan with all grade-level teachers, provoke at assembly, language-integrated study with boundary objects travelling home, present at a learning event, review rubrics, then back to planning. A dot travels around the loop." width="660" height="660" viewBox="0 0 660 660">
+<circle cx="330" cy="330" r="230" fill="none" stroke="#CFD9D2" stroke-width="10"/>
+<g class="spin2"><circle cx="330" cy="100" r="18" fill="#C23F27"/></g>
+<g font-family="Figtree,Arial" font-size="23" font-weight="700" text-anchor="middle" fill="#14221E">
+<circle cx="330" cy="100" r="70" fill="#1F5A3D"/><text x="330" y="96" fill="#fff">1 Plan</text><text x="330" y="122" fill="#fff" font-size="19">all teachers</text>
+<circle cx="549" cy="259" r="70" fill="#1F5A3D"/><text x="549" y="255" fill="#fff">2 Provoke</text><text x="549" y="281" fill="#fff" font-size="19">assembly</text>
+<circle cx="465" cy="516" r="70" fill="#1F5A3D"/><text x="465" y="500" fill="#fff">3 Study</text><text x="465" y="524" fill="#fff" font-size="17">language-</text><text x="465" y="544" fill="#fff" font-size="17">integrated</text>
+<circle cx="195" cy="516" r="70" fill="#1F5A3D"/><text x="195" y="512" fill="#fff">4 Present</text><text x="195" y="538" fill="#fff" font-size="19">event</text>
+<circle cx="111" cy="259" r="70" fill="#1F5A3D"/><text x="111" y="255" fill="#fff">5 Review</text><text x="111" y="281" fill="#fff" font-size="19">rubrics</text>
+<text x="330" y="322" font-size="28" font-family="Young Serif,Georgia">one unit</text><text x="330" y="356" font-size="28" font-family="Young Serif,Georgia">per grade</text>
+</g></svg>
+<div>
+<ol class="rise d1" style="font-size:26px;padding-left:34px;margin:0">
+<li><b>Plan:</b> a workshop with every grade-level teacher, including Spanish, Art and PE/experiential education. The Head sits in; we are small enough.</li>
+<li><b>Provoke:</b> the Head and the teaching team present the boundary objects at weekly assembly.</li>
+<li><b>Study:</b> a language-integrated study; boundary objects travel between subjects and home.</li>
+<li><b>Present:</b> weeks later, students present to the community at a learning event.</li>
+<li><b>Review:</b> a rubric review session improves the next cycle.</li>
+</ol>
+<div class="side rise d3" style="margin-top:26px"><p>The leader ensures “minority voices are represented and respected.”</p><p class="c">Week 3 Lessons, p. 4</p></div>
+</div>
+</div>
+<aside>The Head’s weekly assembly is already in place, so the provocation costs nothing new. The planning workshop is where support for teachers lives: shared planning time, a facilitator, and examples from the curriculum inventory in proposal b.</aside>
+</section>
+</template>
+<template data-id="events"><section id="events" class="sand">
+<p class="eyebrow">Learning events and review</p>
+<h2>Language does not have to be the topic. It has to be present.</h2>
+<div class="wq">
+<div>
+<p class="lead rise d1">Final presentations need not be about language. But it should be clear that a language other than English was recognised, validated and critical to the inquiry.</p>
+<div class="cols3 rise d2" style="gap:20px;margin-top:20px">
+<div class="mini"><p class="t">Learning a language</p><p class="q">Words, phrases or sources the inquiry needed</p></div>
+<div class="mini"><p class="t">Learning with a language</p><p class="q">Interviews, family knowledge, home-language drafts</p></div>
+<div class="mini"><p class="t">Learning about a language</p><p class="q">Where it came from, who speaks it, what it carries</p></div>
+</div>
+<div class="card rise d3" style="margin-top:24px"><h3>Then a rubric review session</h3><p>Teachers review the project rubrics together after each learning event and write what to improve next year and in the next project cycle.</p></div>
+</div>
+<div class="rise d4">
+<div class="side"><p>Effective approaches “render the dichotomy individual/collective illegitimate.”</p><p class="c">Week 4 Lessons</p></div>
+<div class="side"><p>“The host teachers would stand at their wall and tell the story of learning.”</p><p class="c">Murdoch (2023)</p></div>
+</div>
+</div>
+<aside>The rubric review is how this becomes continuous improvement rather than a one-off event, which is what WASC A4 asks for: data used for “ongoing improvement planning.”</aside>
+</section>
+</template>
+<template data-id="objectives"><section id="objectives" class="big">
+<p class="eyebrow">What this achieves</p>
+<h2>One initiative, four objectives</h2>
+<div class="wq">
+<div class="cols" style="gap:26px">
+<div class="card rise d1"><h3>Answers the letters</h3><p>Validation and recognition are visible, and our mission is clearly different from the new school’s.</p></div>
+<div class="card rise d2"><h3>Improves our inquiry curriculum</h3><p>Ramps up interdisciplinary units and leverages diversity at the core, not the surface.</p></div>
+<div class="card rise d3"><h3>Onboards new teachers</h3><p>Workshop planning for each unit with all grade-level teachers, Spanish, Art and PE.</p></div>
+<div class="card rise d4"><h3>Keeps us place-based</h3><p>Local objects and local people, read with a global lens.</p></div>
+</div>
+<div class="rise d5">
+<div class="side"><p>“Without equity, efforts to promote diversity and inclusion are laudable, but not sustainable.”</p><p class="c">Center for Creative Leadership (2022)</p></div>
+<div class="side"><p>A missing change component predicts its own failure: no consensus, sabotage; no skills, anxiety; no resources, frustration.</p><p class="c">After Aow and Hollins (2022)</p></div>
+</div>
+</div>
+<aside>Aow and Hollins describe six change components: vision, consensus and commitment, mindsets and skills, agency and motivation, resources, and a strategy and action plan. This plan covers each: the policy (vision), letters and co-writing (consensus), workshops (skills), learning events (motivation), planning time (resources), the unit cycle (action plan).</aside>
+</section>
+</template>
+<template data-id="ethnosphere"><section id="ethnosphere" class="dark">
+<p class="eyebrow">Extending the purpose</p>
+<h2>Our board knows language politics from the inside</h2>
+<div class="wq">
+<div>
+<div class="rise d1" style="margin-bottom:24px">
+<span class="pill">Sweden</span><span class="pill">The Levant</span><span class="pill">Texas</span><span class="pill">China</span><span class="pill">Vietnam</span><span class="pill">Parts of Europe</span><span class="pill">Panama</span>
+</div>
+<div class="cols rise d2" style="gap:24px">
+<div class="card"><h3>Lived examples</h3><p>Sweden protects five national minority languages, including Sami and Meänkieli. In Texas, within living memory, children were punished for speaking Spanish at school. In the Levant, a single city can hold Arabic, Hebrew, Armenian and French.</p></div>
+<div class="card"><h3>Wade Davis: the ethnosphere</h3><p>The cultural web of life: all the thoughts, dreams, myths and ideas human imagination has brought into being. Every language lost thins it. Half of the world’s languages may not survive this century.</p></div>
+</div>
+</div>
+<div class="rise d3">
+<div class="side"><p>“Every language is an old-growth forest of the mind.”</p><p class="c">Wade Davis, The Wayfinders (2009)</p></div>
+<div class="side"><p>“The world in which you were born is just one model of reality.”</p><p class="c">Wade Davis, The Wayfinders (2009)</p></div>
+</div>
+</div>
+<aside>Invite board members to name their own example before moving on. The point is that language politics is not abstract for this board, and our families from China, Vietnam and Europe add more. The ethnosphere makes the stakes larger than one school: each home language in our rooms is part of it.</aside>
+</section>
+</template>
+<template data-id="recognition"><section id="recognition">
+<p class="eyebrow">Recognition and validation</p>
+<h2>Equal dignity and the recognition of difference</h2>
+<div style="display:grid;grid-template-columns:1fr 110px 1fr;gap:24px;align-items:stretch">
+<div class="card rise d1"><h3>Politics of equal dignity</h3><p>What is recognised “is meant to be universally the same” (Taylor, 1994, p. 38). The IB at its best: the learner profile for every child.</p></div>
+<p class="rise d2" style="font-family:'Young Serif',Georgia,serif;font-size:56px;color:#C23F27;align-self:center;text-align:center;margin:0">and</p>
+<div class="card rise d3"><h3>Politics of difference</h3><p>Recognises “the unique identity of this individual or group” (p. 38). A child’s home language is part of that identity.</p></div>
+</div>
+<div class="cols" style="margin-top:36px;gap:48px">
+<div class="side rise d4"><p>Humans define themselves through rich “languages of art, of gesture, of love.”</p><p class="c">Taylor (1994), p. 32</p></div>
+<div class="side rise d5"><p>Recognising knowledge “previously unacknowledged and undervalued,” treating it “as equal to, and of course as partial as” Western knowledge.</p><p class="c">Singh and Qi (2013)</p></div>
+</div>
+<aside>Taylor is why this is not just good pedagogy. Misrecognition does “real damage, real distortion” (p. 25). The proposals give the IB’s equal dignity a place for difference: every child has a profile (equal), and every profile is different (difference).</aside>
+</section>
+</template>
+<template data-id="region"><section id="region" class="sand">
+<p class="eyebrow">Language and power, near and far</p>
+<h2>Four places that show what is at stake</h2>
+<div class="g4" style="gap:22px">
+<div class="obj rise d1"><h3>Panama</h3><p class="w">Seven Indigenous peoples and their languages, including Ngäbere, Guna and Emberá. Law 88 (2010) recognises their languages and intercultural bilingual education.</p><p class="q">The creoles of Colón and Bocas get little official protection.</p></div>
+<div class="obj rise d2"><h3>Colombia</h3><p class="w">The 1991 Constitution makes Indigenous languages official in their territories. About 68 native languages, including Palenquero and San Andrés creole.</p><p class="q">In Barranquilla, Spanish at home, yet parents push for English.</p></div>
+<div class="obj rise d3"><h3>Cameroon</h3><p class="w">English and French are official; around 250 national languages. The constitution “shall endeavour to protect and promote national languages” (Art. 1(3)).</p><p class="q">Since 2016 the Anglophone crisis began with teachers and lawyers.</p></div>
+<div class="obj rise d4"><h3>Hong Kong</h3><p class="w">“Biliterate and trilingual”: Cantonese, Putonghua and English. Helpers speak Tagalog and Bahasa; grandparents speak Hakka or Teochew.</p><p class="q">Which language a school teaches in became a fight about identity.</p></div>
+</div>
+<div class="side rise d5" style="margin-top:28px;max-width:1500px"><p>“Global integration with local relevance.” Our school sits in this history, not outside it.</p><p class="c">Judge (1991)</p></div>
+<aside>Cameroon: the Anglophone crisis started in 2016 when lawyers and teachers protested French-speaking judges and teachers being posted to English-speaking regions. Hong Kong: after 1998, most secondary schools were told to teach in Chinese, and only about a hundred kept English, which parents fought over. Colombia: Ley 1381 of 2010 protects native languages. Panama: seven Indigenous peoples are Ngäbe, Buglé, Guna, Emberá, Wounaan, Naso Tjërdi and Bribri.</aside>
+</section>
+</template>
+<template data-id="decide"><section id="decide" class="big">
+<p class="eyebrow">Decisions for the board</p>
+<h2 style="margin-bottom:24px">What we ask you to approve tonight</h2>
+<table class="rise d1 tight">
+<tr><th style="width:90px"></th><th>Decision</th><th style="width:330px">Owner</th><th style="width:270px">When</th></tr>
+<tr><td><span class="lt" style="width:46px;height:46px;line-height:46px;font-size:26px">a</span></td><td>Revise the language policy with the board, families, teachers and staff, and students</td><td>Head, with a working group from each</td><td>Draft by March</td></tr>
+<tr><td><span class="lt" style="width:46px;height:46px;line-height:46px;font-size:26px">b</span></td><td>Two-part onboarding: our narratives, then a curriculum inventory</td><td>Head, coordinator</td><td>August PD</td></tr>
+<tr><td><span class="lt" style="width:46px;height:46px;line-height:46px;font-size:26px">c</span></td><td>A language profile for every student</td><td>Admissions, learning support</td><td>New school year</td></tr>
+<tr><td><span class="lt" style="width:46px;height:46px;line-height:46px;font-size:26px;background:#1F5A3D">d</span></td><td>One language-rich unit of inquiry per grade each year<br><span style="font-size:24px;color:#C23F27;font-weight:700">Funding needed:</span> <span style="font-size:24px">two half-day sessions to start the year, one to introduce language-embedded inquiry and boundary objects, one to sketch a unit map</span></td><td>Grade teams; budget from the board</td><td>Sessions in August; units 2027–28</td></tr>
+<tr><td><span class="lt" style="width:46px;height:46px;line-height:46px;font-size:26px;background:#1F5A3D">e</span></td><td>Boundary objects at assembly; learning events; rubric review<br><span style="font-size:24px;color:#C23F27;font-weight:700">Funding needed:</span> <span style="font-size:24px">projection equipment in the assembly area for giant imagery, used year round, with priority for these projects</span></td><td>Head, all teachers; budget from the board</td><td>Equipment by August; each unit</td></tr>
+</table>
+<p class="small rise d2" style="margin-top:16px">Other costs: planning time, a workshop facilitator, interpreters. Report back to the board in June.</p>
+<aside>Stage the ask: a, b and c are low cost and build on what exists. d and e need planning time in the budget. Expect staff resistance in workshop 1; leadership goes first. The language policy is also an IB authorization requirement, so it cannot wait.</aside>
+</section>
+</template>
+<template data-id="closing"><section id="closing" class="dark big">
+<p class="eyebrow">Head’s reflection</p>
+<div class="cols3">
+<div class="rise d1"><h3>What happened</h3><p>Families asked to see their languages on campus. Our first instinct was to list what we already do.</p></div>
+<div class="rise d2"><h3>So what</h3><p>Middle school proved it works, but by goodwill in one division, not by design across the school.</p></div>
+<div class="rise d3"><h3>Now what</h3><p>A policy at the top, teachers who know their own stories, a profile for every child, and boundary objects that travel home.</p></div>
+</div>
+<p class="rise d4" style="font-family:'Young Serif',Georgia,serif;font-size:66px;line-height:1.1;margin-top:80px;color:#FBFBF8">“How am I complicit? How can I do better?”</p>
+<p class="small rise d5">Rachel Engel’s closing questions, which this school now asks of itself</p>
+<aside>The What happened, So what, Now what shape comes from the ISADTF learning stories. Next: the public-facing dashboard, where families can rotate the mangrove and the other boundary objects themselves.</aside>
+</section>
+</template>
+<template data-id="sources"><section id="sources">
+<p class="eyebrow">Sources</p>
+<div class="cols refs" style="gap:40px">
+<div>
+<p>ACS WASC. (2025). WASC standards. acswasc.org</p>
+<p>Aow, A., &amp; Hollins, S. (2022). Changing school culture and infrastructure. ISC Research.</p>
+<p>Barratt Hacking, E., Bullock, K., &amp; Martin, S. (2018). Incorporating international mindedness into everyday learning. IB World.</p>
+<p>Center for Creative Leadership. (2022). 5 powerful ways to take REAL action on DEI.</p>
+<p>Constitution of the Republic of Cameroon (1972, rev. 1996), Art. 1(3).</p>
+<p>Cummins, J. (1979, 1981). Linguistic interdependence; the role of primary language development.</p>
+<p>Davis, W. (2009). The wayfinders. House of Anansi.</p>
+<p>Dziomba (2026). How to do things with objects. Ocean and Society, 3.</p>
+<p>Engel, R. (2020, June 4). An open letter to the international school community. Medium.</p>
+<p>García, O. (2015), in Week 5 Lessons.</p>
+<p>IBO. (2012). Guidelines for school self-reflection on its language policy.</p>
+</div>
+<div>
+<p>ISADTF. (2024). Humanising pedagogy guidance and institution-wide self-reflection tool.</p>
+<p>Judge, A. (1991). Metaphors as transdisciplinary vehicles of the future.</p>
+<p>Murdoch, K. (2023). Learning walls and the story of learning.</p>
+<p>Nicolini, D., Mengis, J., &amp; Swan, J. (2012). Understanding the role of objects in cross-disciplinary collaboration. Organization Science, 23(3).</p>
+<p>Panama. Ley 88 de 2010, lenguas y alfabetos de los pueblos indígenas.</p>
+<p>Colombia. Constitución Política 1991, Art. 10; Ley 1381 de 2010.</p>
+<p>Singh, M., &amp; Qi, J. (2013). 21st century international mindedness. University of Western Sydney.</p>
+<p>Taylor, C. (1994). The politics of recognition. Princeton University Press.</p>
+<p>Western University. (2026). IBEC Module 2, Weeks 1 to 5 Lessons and forum discussions.</p>
+</div>
+</div>
+<p class="small" style="margin-top:16px">The school is a case-study scenario drawn from the author’s experience. The public-facing dashboard is The mangrove year.</p>
+</section>
+</template>
+
+<script>
+const T=[...document.querySelectorAll('template')],st=document.getElementById('stage'),nb=document.getElementById('notes');
+let i=Math.max(0,T.findIndex(t=>'#'+t.dataset.id===location.hash));if(i<0)i=0;
+function fit(){const w=innerWidth,h=innerHeight-52,s=Math.min(w/1920,h/1080);st.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n){i=Math.max(0,Math.min(T.length-1,n));st.innerHTML='';st.appendChild(T[i].content.cloneNode(true));
+document.getElementById('count').textContent=(i+1)+' / '+T.length;const a=st.querySelector('aside');nb.innerHTML=a?a.innerHTML:'<em>No notes for this slide.</em>';history.replaceState(null,'','#'+T[i].dataset.id);}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nt').onclick=()=>nb.classList.toggle('on');
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='n'||e.key==='N')nb.classList.toggle('on');else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();else if(e.key==='Home')show(0);else if(e.key==='End')show(T.length-1);});
+st.addEventListener('click',e=>{if(!e.target.closest('a'))show(i+1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+addEventListener('resize',fit);fit();show(i);
+</script></body></html>
